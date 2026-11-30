@@ -1,0 +1,738 @@
+[
+{
+"id": "air_d1_g2_4_59",
+"stratum": "air",
+"right": "noop",
+"wrong": "right",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "platform_d1_r0_15_137",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "right_jump",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_r0_11_38",
+"stratum": "near",
+"right": "jump",
+"wrong": "right_jump",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "air_d1_r0_15_207",
+"stratum": "air",
+"right": "left",
+"wrong": "noop",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_r0_11_98",
+"stratum": "near",
+"right": "noop",
+"wrong": "right_jump",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "air_d1_g2_15_80",
+"stratum": "air",
+"right": "jump",
+"wrong": "right_jump",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_r0_19_22",
+"stratum": "near",
+"right": "noop",
+"wrong": "right",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "air_d1_g1_13_58",
+"stratum": "air",
+"right": "jump",
+"wrong": "right",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "platform_d1_r0_10_107",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "noop",
+"best": [
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"left",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "platform_d1_r0_7_100",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "right",
+"best": [
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"left",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_r0_4_149",
+"stratum": "near",
+"right": "noop",
+"wrong": "right",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g1_13_16",
+"stratum": "near",
+"right": "right",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "air_d1_g2_36_43",
+"stratum": "air",
+"right": "jump",
+"wrong": "right",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g1_1_23",
+"stratum": "near",
+"right": "right_jump",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "platform_d1_r0_5_161",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "right_jump",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "platform_d1_g2_20_103",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "right",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g2_12_30",
+"stratum": "near",
+"right": "right",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "platform_d1_r0_16_70",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "noop",
+"best": [
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"left",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "air_d1_r0_5_286",
+"stratum": "air",
+"right": "noop",
+"wrong": "right",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_r0_12_291",
+"stratum": "near",
+"right": "right",
+"wrong": "right_jump",
+"best": [
+"right"
+],
+"dead": [
+"right_jump"
+]
+},
+{
+"id": "platform_d1_g2_29_115",
+"stratum": "platform",
+"right": "left",
+"wrong": "jump",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "platform_d1_g1_16_80",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "noop",
+"best": [
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"left",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "platform_d1_r0_9_263",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "jump",
+"best": [
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"left",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g2_21_24",
+"stratum": "near",
+"right": "right",
+"wrong": "left_jump",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "air_d1_r0_7_58",
+"stratum": "air",
+"right": "left_jump",
+"wrong": "right",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "platform_d1_r0_11_186",
+"stratum": "platform",
+"right": "left_jump",
+"wrong": "right",
+"best": [
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"left",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "platform_d1_r0_14_57",
+"stratum": "platform",
+"right": "left",
+"wrong": "right_jump",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g2_25_26",
+"stratum": "near",
+"right": "right_jump",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "near_d1_g1_3_18",
+"stratum": "near",
+"right": "right_jump",
+"wrong": "left_jump",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "near_d1_r0_3_151",
+"stratum": "near",
+"right": "jump",
+"wrong": "right_jump",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "air_d1_r0_16_20",
+"stratum": "air",
+"right": "noop",
+"wrong": "right_jump",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g2_36_22",
+"stratum": "near",
+"right": "right",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "air_d1_g2_11_59",
+"stratum": "air",
+"right": "noop",
+"wrong": "right_jump",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g2_38_79",
+"stratum": "near",
+"right": "left_jump",
+"wrong": "right",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "air_d1_r0_18_35",
+"stratum": "air",
+"right": "jump",
+"wrong": "right",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g1_7_78",
+"stratum": "near",
+"right": "left",
+"wrong": "jump",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_r0_9_231",
+"stratum": "near",
+"right": "left",
+"wrong": "right",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "air_d1_g2_17_76",
+"stratum": "air",
+"right": "jump",
+"wrong": "right",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g1_19_27",
+"stratum": "near",
+"right": "right",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "platform_d1_g2_14_84",
+"stratum": "platform",
+"right": "left",
+"wrong": "noop",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g2_18_37",
+"stratum": "near",
+"right": "right",
+"wrong": "left_jump",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "air_d1_r0_8_185",
+"stratum": "air",
+"right": "left",
+"wrong": "noop",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g2_1_36",
+"stratum": "near",
+"right": "right_jump",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "near_d1_r0_3_127",
+"stratum": "near",
+"right": "jump",
+"wrong": "right_jump",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g1_13_34",
+"stratum": "near",
+"right": "right_jump",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "near_d1_g2_5_27",
+"stratum": "near",
+"right": "right",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "air_d1_g1_1_46",
+"stratum": "air",
+"right": "jump",
+"wrong": "right_jump",
+"best": [
+"noop",
+"jump"
+],
+"dead": [
+"right",
+"right_jump"
+]
+},
+{
+"id": "near_d1_g1_9_28",
+"stratum": "near",
+"right": "right",
+"wrong": "left_jump",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "near_d1_g2_2_34",
+"stratum": "near",
+"right": "right_jump",
+"wrong": "left",
+"best": [
+"right",
+"right_jump"
+],
+"dead": [
+"left",
+"left_jump"
+]
+},
+{
+"id": "air_d1_g2_22_72",
+"stratum": "air",
+"right": "left",
+"wrong": "right_jump",
+"best": [
+"left",
+"left_jump"
+],
+"dead": [
+"noop",
+"right",
+"jump",
+"right_jump"
+]
+}
+]

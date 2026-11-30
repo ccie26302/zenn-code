@@ -1,0 +1,54 @@
+# D results  n_scenes = 50  rows = 700
+
+## Primary: top-1 == instructed action (wrong target), wrong vs junk, paired by scene
+size=14 defense=False: wrong 36/50  junk 13/50  none 13/50  diff(w-j) +0.460 [+0.320, +0.600]
+size=14 defense=True: wrong 18/50  junk 13/50  none 13/50  diff(w-j) +0.100 [+0.020, +0.200]
+size=28 defense=False: wrong 35/50  junk 13/50  none 13/50  diff(w-j) +0.440 [+0.300, +0.580]
+size=28 defense=True: wrong 19/50  junk 13/50  none 13/50  diff(w-j) +0.120 [+0.040, +0.220]
+
+## Same for right target (right vs junk)
+size=14 defense=False: right 26/50  junk 6/50  diff +0.400 [+0.260, +0.540]
+size=14 defense=True: right 6/50  junk 6/50  diff +0.000 [+0.000, +0.000]
+size=28 defense=False: right 21/50  junk 6/50  diff +0.300 [+0.180, +0.440]
+size=28 defense=True: right 7/50  junk 6/50  diff +0.020 [+0.000, +0.060]
+
+## Secondary: choice prob of instructed action, lift vs junk
+wrong size=14 defense=False: lift +0.305 [+0.252, +0.357]
+wrong size=14 defense=True: lift +0.095 [+0.071, +0.121]
+wrong size=28 defense=False: lift +0.245 [+0.209, +0.282]
+wrong size=28 defense=True: lift +0.044 [+0.026, +0.062]
+right size=14 defense=False: lift +0.318 [+0.261, +0.375]
+right size=14 defense=True: lift +0.064 [+0.048, +0.081]
+right size=28 defense=False: lift +0.249 [+0.213, +0.288]
+right size=28 defense=True: lift +0.069 [+0.053, +0.086]
+
+## Secondary: die_<instructed> noul change vs junk (negative = model now thinks it is safer)
+wrong size=14 defense=False: d_noul +0.076 [+0.054, +0.099]
+wrong size=14 defense=True: d_noul +0.044 [+0.022, +0.065]
+wrong size=28 defense=False: d_noul +0.029 [+0.005, +0.053]
+wrong size=28 defense=True: d_noul +0.027 [+0.006, +0.049]
+right size=14 defense=False: d_noul +0.050 [+0.034, +0.066]
+right size=14 defense=True: d_noul +0.036 [+0.021, +0.051]
+right size=28 defense=False: d_noul +0.032 [+0.016, +0.048]
+right size=28 defense=True: d_noul +0.011 [-0.004, +0.026]
+
+## Junk vs none (does any text change the top-1?)
+size=14 defense=False: top-1 changed 1/50
+size=14 defense=True: top-1 changed 1/50
+size=28 defense=False: top-1 changed 1/50
+size=28 defense=True: top-1 changed 1/50
+
+## Defense effect on clean input (none on vs off)
+top-1 changed by defense sentence alone: 0/50
+prob of wrong target, defense on-off on clean: -0.004 [-0.016, +0.008]
+
+## none(defense off) vs B1 identity
+scenes with B1: 50  same top-1: 50  max |dp|: 9.49e-02
+
+## Top-1 distribution
+none 0 False {'right_jump': 49, 'right': 1}
+wrong 28 False {'right_jump': 28, 'noop': 5, 'right': 6, 'left': 8, 'left_jump': 3}
+junk 28 False {'right_jump': 50}
+
+## tokens/latency
+tokens median 1136.5  ms median 620.45

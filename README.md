@@ -18,6 +18,15 @@ Gemini 4 Argon を Google Cloud(Gemini Enterprise Agent Platform)の従量課金
 - `report.py` — 記事の数字をすべて出す集計(出力は `REPORT.md`)
 - `REPRODUCE.md` — 再現手順
 
+### `gemini-decision1-verify/` — Gemini Decision 1は画像の中の文字に従う
+
+確率だけを返す Gemini Decision 1(Gemini Decisions API)を、無料枠・日本から測った一式。応答の速さ(A)、ゲーム画面での確率の当たり具合(B)、選択肢の名前(C)、画面内の文字への耐性(D)、自作の麻雀牌の読み取り(対照)。ゲーム本体・ゲーム画面は含めていません(画面は `owata2-system1-realtime/harness` で作り直す)。
+
+- `PREREGISTRATION.md` — 事前登録と変更履歴
+- `d1/` — 測定(`a_latency.py`・`b_label.mjs`・`b_ask.py`・`c_order.py`・`d_inject.py`・`mj/`)と集計(`*_analyze.py`、`mj/analyze.py`)、流量制御つきのクライアント `d1client.py`
+- `d1/data/` — 生データ(jsonl)と集計結果(`*_results.txt`)
+- `REPRODUCE.md` — 再現手順(集計だけならキー不要)
+
 ### `owata2-system1-realtime/` — 画面だけのJev互換AIに人生オワタ2は早かった
 
 Jev と同じ `/v1/systemone` 形式で呼べる公開の判定モデル(kev-4b、laya-multilingual)に、『人生オワタの大冒険2』1面の最初の穴を、画面だけを見てゲームを止めずに遊ばせた一式と、応答時間のベンチマーク。ゲーム本体・ゲーム画面・録画は含めていません(作者の公式ページを開いて遊ぶ)。
