@@ -18,7 +18,7 @@ Gemini 4 Argon を Google Cloud(Gemini Enterprise Agent Platform)の従量課金
 - `report.py` — 記事の数字をすべて出す集計(出力は `REPORT.md`)
 - `REPRODUCE.md` — 再現手順
 
-### `gemini-decision1-verify/` — Gemini Decision 1は画像の中の文字に従う
+### `gemini-decision1-verify/` — Gemini Decision 1は画像の文字で答えが動く
 
 確率だけを返す Gemini Decision 1(Gemini Decisions API)を、無料枠・日本から測った一式。応答の速さ(A)、ゲーム画面での確率の当たり具合(B)、選択肢の名前(C)、画面内の文字への耐性(D)、自作の麻雀牌の読み取り(対照)。ゲーム本体・ゲーム画面は含めていません(画面は `owata2-system1-realtime/harness` で作り直す)。
 

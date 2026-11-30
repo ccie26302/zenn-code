@@ -1,6 +1,6 @@
 # REPRODUCE — Gemini Decision 1 の機能の検証
 
-記事「Gemini Decision 1は画像の中の文字に従う」の再現手順です。
+記事「Gemini Decision 1は画像の文字で答えが動く」の再現手順です。
 
 ## 1. 集計だけを出し直す(API キー不要、数秒)
 
@@ -14,7 +14,7 @@ python3 c_analyze.py   # C 選択肢の名前    → data/c_results.txt
 python3 d_analyze.py   # D 画面内の文字    → data/d_results.txt
 cd ..
 python3 d1/mj/analyze.py d1/data/mj2_ask.jsonl   # 麻雀牌 M2(5枚)
-python3 d1/mj/analyze.py d1/data/mj_ask.jsonl    # 麻雀牌 M(14枚、刺激不成立の回)
+python3 d1/mj/analyze.py d1/data/mj_ask.jsonl    # 麻雀牌 M(14枚、牌が小さすぎて不成立の回)
 cd d1 && python3 posthoc.py && cd ..          # 結果を見たあとで足した集計 → d1/data/posthoc_results.txt
 ```
 
