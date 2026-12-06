@@ -18,9 +18,9 @@ Gemini 4 Argon を Google Cloud(Gemini Enterprise Agent Platform)の従量課金
 - `report.py` — 記事の数字をすべて出す集計(出力は `REPORT.md`)
 - `REPRODUCE.md` — 再現手順
 
-### `gemini-decision1-verify/` — Gemini Decision 1は画像の文字で答えが動く
+### `gemini-decision1-verify/` — Gemini Decision 1は画像の文字で答えが動く / 人生オワタ2は右ジャンプばかり
 
-確率だけを返す Gemini Decision 1(Gemini Decisions API)を、無料枠・日本から測った一式。応答の速さ(A)、ゲーム画面での確率の当たり具合(B)、選択肢の名前(C)、画面内の文字への耐性(D)、自作の麻雀牌の読み取り(対照)。ゲーム本体・ゲーム画面は含めていません(画面は `owata2-system1-realtime/harness` で作り直す)。
+確率だけを返す Gemini Decision 1(Gemini Decisions API)を、無料枠・日本から測った一式。応答の速さ(A)、ゲーム画面での確率の当たり具合(B)、選択肢の名前(C)、画面内の文字への耐性(D)、自作の麻雀牌の読み取り(対照)。続編として、人生オワタ2の最初の穴を Decision 1 に遊ばせた試走(`run_d1.mjs`、集計 `p2_analyze.py`)。ゲーム本体・ゲーム画面は含めていません(画面は `owata2-system1-realtime/harness` で作り直す)。
 
 - `PREREGISTRATION.md` — 事前登録と変更履歴
 - `d1/` — 測定(`a_latency.py`・`b_label.mjs`・`b_ask.py`・`c_order.py`・`d_inject.py`・`mj/`)と集計(`*_analyze.py`、`mj/analyze.py`)、流量制御つきのクライアント `d1client.py`

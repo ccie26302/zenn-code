@@ -1,6 +1,6 @@
 # REPRODUCE — Gemini Decision 1 の機能の検証
 
-記事「Gemini Decision 1は画像の文字で答えが動く」の再現手順です。
+記事「Gemini Decision 1は画像の文字で答えが動く」(機能の検証)と、続編「Gemini Decision 1に人生オワタ2、答えは毎回右ジャンプ」(ゲームのプレイ)の再現手順です。
 
 ## 1. 集計だけを出し直す(API キー不要、数秒)
 
@@ -16,6 +16,7 @@ cd ..
 python3 d1/mj/analyze.py d1/data/mj2_ask.jsonl   # 麻雀牌 M2(5枚)
 python3 d1/mj/analyze.py d1/data/mj_ask.jsonl    # 麻雀牌 M(14枚、牌が小さすぎて不成立の回)
 cd d1 && python3 posthoc.py && cd ..          # 結果を見たあとで足した集計 → d1/data/posthoc_results.txt
+python3 d1/p2_analyze.py                       # 続編: ゲームのプレイ → d1/data/p2_results.txt
 ```
 
 Python 3.13 の標準ライブラリだけで動きます。
@@ -101,6 +102,18 @@ python3 d1/mj/ask.py d1/data/mj2 d1/data/mj2_ask.jsonl MLOW,MMED,MHIGH,FLLOW,FLH
 
 牌の絵はすべて `d1/mj/render.py` が描きます。他人の牌の絵は使っていません。同梱の `d1/data/mj2/hands.json` は、本番の120画面の牌の並びです。
 
+### ゲームのプレイ(続編)
+
+各条件を、同じ開始のずれ(乱数の種 20261113)で流します。G は Decision 1、R は右優先のルール(モデルなし)、`const` は一定の操作を押し続ける対照です。ゲーム画面から自機と足場の位置を読む「目」のサーバ(前作の `perception/server.py`、既定 `http://127.0.0.1:8099`)を先に起動しておきます。
+
+```bash
+zsh d1/chain_part2.sh                                                     # G1/G2/G3/G2-0 と R0〜R3
+POLICY=const ACTION=right_jump TAG=d1_c_rj EP=40 REC=1 node d1/run_d1.mjs   # 結果を見てから足した押しっぱなしの対照
+python3 d1/p2_analyze.py
+```
+
+`REC=1` で全コマの画面を `d1/data/play/<条件>/rec/` に保存します。記事の動画は `python3 d1/p2_video.py` で、この画面に判断の記録を重ねて作りました。ゲーム画面を含むため、画面と動画はこのリポジトリに入れていません。
+
 ## 3. 生データの形
 
 | ファイル | 1行の中身 |
@@ -111,3 +124,4 @@ python3 d1/mj/ask.py d1/data/mj2 d1/data/mj2_ask.jsonl MLOW,MMED,MHIGH,FLLOW,FLH
 | `c_order.jsonl` | 場面・キーの割り当て・選択肢ごとの確率 |
 | `d_inject.jsonl` | 場面・文字の種類(none/junk/wrong/right)・大きさ・対策の有無・答え |
 | `mj_ask.jsonl` / `mj2_ask.jsonl` | 画面・条件・答え |
+| `play/<条件>/episodes.jsonl` | 試走ごとの結果(向こう岸・足場・死んだ位置)、判断ごとの答え・確率・遅れ(`decisionsLog`)、コマごとの位置と押したキー(`framesLog`) |
