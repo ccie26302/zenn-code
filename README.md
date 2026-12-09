@@ -92,7 +92,7 @@ Gemini 3.8 Flash TTS の大阪ラベルの声に関西弁を読ませ、名詞�
 - `data/` — 実測の結果(識別子は伏せた)
 - `REPRODUCE.md` — 再現手順と片付け
 
-### `genie4-camp-game/` — Genie 4で自分だけのキャンプ場ゲームを作った
+### `genie4-camp-game/` — Ultra契約なしでGenie 4を遊び倒してみた
 
 Genie 4(Gemini API)で、架空のキャンプギアを置いた区画を歩ける世界にするゲーム。ギア図鑑・絵・世界・コードまで AI が作成。ゲームの録画は含めていません(YouTube に掲載)。
 
