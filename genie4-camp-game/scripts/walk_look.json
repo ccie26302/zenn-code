@@ -1,0 +1,6 @@
+[{"frame":1,"send":{"event_type":"user_action","action":"key_down","input":"key_w"}},
+ {"frame":48,"send":{"event_type":"user_action","action":"key_up","input":"key_w"}},
+ {"frame":49,"send":{"event_type":"user_action","action":"key_down","input":"arrow_right"}},
+ {"frame":84,"send":{"event_type":"user_action","action":"key_up","input":"arrow_right"}},
+ {"frame":120,"send":{"event_type":"user_action","action":"key_down","input":"arrow_left"}},
+ {"frame":155,"send":{"event_type":"user_action","action":"key_up","input":"arrow_left"}}]

@@ -1,0 +1,6 @@
+{"name": "try1", "style": "photo", "time": "late afternoon", "items": [
+ {"id": "tent_teepee_moss", "col": "left", "row": "far"},
+ {"id": "tarp_hex_amber", "col": "right", "row": "middle"},
+ {"id": "fire_mesh_star", "col": "center", "row": "near"},
+ {"id": "chair_wood_canvas", "col": "right", "row": "near"},
+ {"id": "lantern_oil_brass", "col": "left", "row": "near"}]}

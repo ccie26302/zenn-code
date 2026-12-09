@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my キャンプサイト</title>
+<style>
+  :root { --bg:#f4efe4; --ink:#2b2a26; --muted:#6b675d; --accent:#c8692b; --card:#fffaf0; --line:#d9cfbb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px; display:flex; align-items:baseline; gap:16px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:22px; } header .budget { margin-left:auto; color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 1fr 420px; gap:18px; padding:18px 20px; }
+  .catalog { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; }
+  .gear { background:var(--card); border:2px solid transparent; border-radius:10px; padding:6px; cursor:pointer; text-align:center; font-size:12px; }
+  .gear img { width:100%; border-radius:6px; display:block; }
+  .gear b { display:block; margin-top:4px; font-size:13px; }
+  .gear.sel { border-color:var(--accent); } .gear.used { opacity:.45; }
+  .site { background:#cfe0b4; border-radius:12px; padding:10px; }
+  .site .label { font-size:12px; color:#4b5a35; display:flex; justify-content:space-between; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:6px 0; }
+  .cell { aspect-ratio:1; background:#dfecc9; border:2px dashed #9fb57d; border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; }
+  .cell img { width:86%; border-radius:6px; } .cell .x { position:absolute; top:2px; right:6px; font-size:14px; color:#6b4a2b; }
+  .path { text-align:center; font-size:12px; color:#6b5a3e; }
+  button { font:inherit; padding:10px 16px; border-radius:8px; border:none; background:var(--accent); color:white; cursor:pointer; font-weight:600; }
+  button:disabled { background:#b9b2a3; cursor:default; }
+  .row { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  select { font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:white; }
+  #scene { width:100%; border-radius:10px; margin-top:10px; display:none; }
+  #play { position:fixed; inset:0; background:#111; display:none; flex-direction:column; align-items:center; justify-content:center; color:#eee; }
+  #play video { width:min(96vw, 160vh); aspect-ratio:16/9; background:#000; border-radius:8px; }
+  #hud { margin-top:10px; display:flex; gap:18px; font-size:14px; align-items:center; }
+  #hud .keys span { display:inline-block; background:#333; border-radius:4px; padding:2px 8px; margin-right:4px; }
+  #msg { color:#f0b27a; min-height:1.2em; }
+  .note { color:var(--muted); font-size:12px; margin-top:6px; }
+</style>
+</head>
+<body>
+<header><h1>🏕️ my キャンプサイト</h1><span class="note">ギアを選んで、区画に置いて、歩いてみよう</span><span class="budget" id="budget"></span></header>
+<main>
+  <section>
+    <div class="catalog" id="catalog"></div>
+    <p class="note">カードを選んでから、右の区画のマスをクリックすると置けます(最大6個)。置いたギアをもう一度クリックすると外せます。</p>
+  </section>
+  <section>
+    <div class="site">
+      <div class="label"><span>奥(森の手前)</span><span>あなたのサイト</span></div>
+      <div class="grid" id="grid"></div>
+      <div class="path">▲ 手前の小道(ここから入る)</div>
+    </div>
+    <div class="row">
+      <select id="time"><option value="late afternoon">夕方</option><option value="early morning">朝</option><option value="bright midday">昼</option></select>
+      <label class="note"><input type="checkbox" id="unlit" checked> 火は消しておく</label>
+      <button id="build">この配置で描く</button>
+    </div>
+    <img id="scene" alt="描いたキャンプサイト">
+    <div class="row"><select id="sec"><option value="10">10秒(待ち込み約2ドル)</option><option value="30" selected>30秒(待ち込み約4ドル)</option><option value="60">60秒(待ち込み約7ドル)</option></select><button id="go" disabled>歩いてみる</button><span class="note" id="info"></span></div>
+  </section>
+</main>
+<div id="play">
+  <video id="video" autoplay playsinline></video>
+  <div id="hud">
+    <span class="keys"><span>W A S D</span>歩く <span>← ↑ → ↓</span>見回す <span>E</span>焚き火に火 <span>Q</span>ランタンを灯す <span>R</span>夕暮れに</span>
+    <span id="timer"></span><button id="stop">おしまい</button>
+  </div>
+  <div id="msg"></div>
+</div>
+<script type="module">
+import { GoogleGenAI } from "https://cdn.jsdelivr.net/npm/@google/genai@3.8.0/+esm";
+
+const COLS = ["left", "center", "right"], ROWS = ["far", "middle", "near"];
+const $ = (id) => document.getElementById(id);
+let catalog = [], selected = null, placed = {}, sceneName = null;
+const TEXT_KEYS = {
+  KeyE: "Light the campfire so warm flames rise and crackle.",
+  KeyQ: "Turn on the lanterns so they glow with warm light.",
+  KeyR: "The sun sets: the sky turns deep orange and pink, and the forest grows dim.",
+};
+const KEYMAP = { KeyW: "key_w", KeyA: "key_a", KeyS: "key_s", KeyD: "key_d",
+  ArrowUp: "arrow_up", ArrowDown: "arrow_down", ArrowLeft: "arrow_left", ArrowRight: "arrow_right" };
+
+async function refreshBudget() {
+  const b = await (await fetch("/api/budget")).json();
+  $("budget").textContent = `Genie の使用(保守的な見積もり) $${b.spent} / 上限 $${b.cap}・1回最大 ${b.max_sec} 秒`;
+  return b;
+}
+function render() {
+  $("catalog").innerHTML = "";
+  const used = new Set(Object.values(placed));
+  for (const g of catalog) {
+    const d = document.createElement("div");
+    d.className = "gear" + (selected === g.id ? " sel" : "") + (used.has(g.id) ? " used" : "");
+    d.innerHTML = `<img src="/data/cards/${g.id}.png"><b>${g.name_ja}</b><span>${g.tagline_ja}</span>`;
+    d.onclick = () => { if (!used.has(g.id)) { selected = g.id; render(); } };
+    $("catalog").appendChild(d);
+  }
+  $("grid").innerHTML = "";
+  for (const r of ROWS) for (const c of COLS) {
+    const key = `${c}:${r}`, d = document.createElement("div"); d.className = "cell";
+    if (placed[key]) d.innerHTML = `<img src="/data/cards/${placed[key]}.png"><span class="x">×</span>`;
+    d.onclick = () => {
+      if (placed[key]) delete placed[key];
+      else if (selected && Object.keys(placed).length < 6) { placed[key] = selected; selected = null; }
+      render();
+    };
+    $("grid").appendChild(d);
+  }
+  $("build").disabled = Object.keys(placed).length === 0;
+}
+
+$("build").onclick = async () => {
+  $("build").disabled = true; $("info").textContent = "AI がキャンプサイトを描いています…(10〜20秒)";
+  const items = Object.entries(placed).map(([k, id]) => { const [col, row] = k.split(":"); return { id, col, row }; });
+  const r = await (await fetch("/api/scene", { method: "POST", body: JSON.stringify({ style: "photo", time: $("time").value, unlit: $("unlit").checked, items }) })).json();
+  sceneName = r.name; $("scene").src = r.scene; $("scene").style.display = "block";
+  $("info").textContent = "描けました。歩いてみましょう。"; $("go").disabled = false; $("build").disabled = false;
+};
+
+$("go").onclick = async () => {
+  const r = await fetch("/api/session", { method: "POST", body: JSON.stringify({ scene: sceneName, sec: +(new URLSearchParams(location.search).get("sec") || $("sec").value) }) });
+  const s = await r.json();
+  if (!r.ok) { $("info").textContent = s.error; return; }
+  $("play").style.display = "flex"; $("msg").textContent = "世界を作っています…(5〜9秒)";
+  const video = $("video");
+  // WebRTC の接続要求(SDP)は CORS で止まるので、手元のサーバ(/genai/)を中継に使う
+  const ai = new GoogleGenAI({ apiKey: s.authToken, apiVersion: "v1beta", httpOptions: { baseUrl: location.origin + "/genai" } });
+  const t0 = performance.now(); let firstFrame = null, ended = false, frames = 0; const events = [];
+  let session;
+  try {
+    session = await ai.interactions.connect(s.interactionId, { transport: "webrtc", api_version: "v1beta" }, { timeout_ms: 30000 });
+  } catch (e) {
+    $("msg").textContent = "接続できませんでした: " + e;
+    await fetch("/api/session_end", { method: "POST", body: JSON.stringify({ interactionId: s.interactionId, scene: sceneName, connectedSec: 0, frames: 0, events: [{ connect_error: String(e) }] }) });
+    setTimeout(() => { $("play").style.display = "none"; refreshBudget(); }, 4000);
+    return;
+  }
+  session.transport.setVideoElement(video);
+  await session.send({ event_type: "world_setup", world_prompt: { text: s.worldPrompt }, reference_image: { mime_type: "image/jpeg", data: s.ref } });
+
+  // 録画: 映像の要素をそのまま記録する
+  let rec = null, chunks = [];
+  const startRec = () => {
+    const stream = video.captureStream ? video.captureStream() : video.srcObject;
+    rec = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm" });
+    rec.ondataavailable = (e) => e.data.size && chunks.push(e.data); rec.start(1000);
+  };
+  const autoName = new URLSearchParams(location.search).get("auto");
+  const auto = autoName ? await (await fetch(`/static/scripts/${autoName}.json`)).json() : null;
+  const runAuto = () => {
+    for (const a of auto) setTimeout(async () => {
+      if (ended) return;
+      if (a.text) {
+        log({ text: a.text, auto: true }); $("msg").textContent = "指示: " + a.text;
+        for (let i = 0; i < (a.repeat || 1); i++) { if (ended) return; await session.send({ event_type: "input", content: [{ type: "text", text: a.text }] }); await new Promise(r => setTimeout(r, a.interval || 150)); }
+      } else { log({ key: a.key, action: a.action, auto: true }); await session.send({ event_type: "user_action", action: a.action, input: a.key }); }
+    }, a.t * 1000);
+  };
+  video.addEventListener("playing", () => { if (firstFrame === null) { firstFrame = (performance.now() - t0) / 1000; $("msg").textContent = ""; startRec(); if (auto) runAuto(); } }, { once: true });
+  if (video.requestVideoFrameCallback) { const cb = () => { frames++; if (!ended) video.requestVideoFrameCallback(cb); }; video.requestVideoFrameCallback(cb); }
+
+  const log = (e) => events.push({ t: +((performance.now() - t0) / 1000).toFixed(2), ...e });
+  const down = new Set();
+  const onKey = async (ev, action) => {
+    if (ended) return;
+    if (KEYMAP[ev.code]) {
+      ev.preventDefault();
+      if (action === "key_down" && down.has(ev.code)) return;
+      action === "key_down" ? down.add(ev.code) : down.delete(ev.code);
+      log({ key: KEYMAP[ev.code], action }); await session.send({ event_type: "user_action", action, input: KEYMAP[ev.code] });
+    } else if (TEXT_KEYS[ev.code] && action === "key_down") {
+      log({ text: TEXT_KEYS[ev.code] }); $("msg").textContent = "指示: " + TEXT_KEYS[ev.code];
+      for (let i = 0; i < 10 && !ended; i++) {   // 公式の勧めどおり、同じ指示を150ミリ秒おきに10回送る
+        await session.send({ event_type: "input", content: [{ type: "text", text: TEXT_KEYS[ev.code] }] }); await new Promise(r => setTimeout(r, 150)); }
+    }
+  };
+  const kd = (e) => onKey(e, "key_down"), ku = (e) => onKey(e, "key_up");
+  window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
+
+  const finish = async (why) => {
+    if (ended) return; ended = true; clearInterval(tick);
+    window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku);
+    log({ end: why });
+    try { await session.complete(); } catch (e) { log({ complete_error: String(e) }); }
+    const connectedSec = (performance.now() - t0) / 1000;
+    // 最後の1コマを保存
+    const c = document.createElement("canvas"); c.width = video.videoWidth || 1280; c.height = video.videoHeight || 720;
+    c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+    const stamp = `${sceneName}_${Date.now()}`;
+    c.toBlob((b) => fetch(`/api/upload/${stamp}_last.jpg`, { method: "POST", body: b }), "image/jpeg", 0.92);
+    if (rec && rec.state !== "inactive") { rec.onstop = async () => {
+      const blob = new Blob(chunks, { type: rec.mimeType }); const ext = rec.mimeType.includes("mp4") ? "mp4" : "webm";
+      await fetch(`/api/upload/${stamp}.${ext}`, { method: "POST", body: blob }); }; rec.stop(); }
+    await fetch("/api/session_end", { method: "POST", body: JSON.stringify({ interactionId: s.interactionId, scene: sceneName,
+      firstFrameSec: firstFrame, connectedSec, frames, events }) });
+    $("msg").textContent = `おしまい(${connectedSec.toFixed(1)} 秒、表示したコマ ${frames})。録画と最後の1コマを保存しました。`;
+    setTimeout(() => { $("play").style.display = "none"; refreshBudget(); }, 2500);
+  };
+  $("stop").onclick = () => finish("button");
+  const tick = setInterval(() => {
+    if (firstFrame === null) return;
+    const left = s.sec - ((performance.now() - t0) / 1000 - firstFrame);
+    $("timer").textContent = `残り ${Math.max(0, left).toFixed(0)} 秒`;
+    if (left <= 0) finish("timeout");
+  }, 200);
+  // 最初の映像が来なければ打ち切る(課金の止め忘れを防ぐ)
+  setTimeout(() => { if (firstFrame === null) finish("no_video"); }, 25000);
+  for await (const ev of session.receive()) {
+    if (ev.event_type === "error") { log({ error: JSON.stringify(ev.error) }); $("msg").textContent = "エラー: " + JSON.stringify(ev.error); finish("error"); break; }
+    if (ev.event_type === "interaction.completed") { finish("completed"); break; }
+  }
+};
+
+catalog = await (await fetch("/api/catalog")).json();
+render(); refreshBudget();
+const qs = new URLSearchParams(location.search).get("scene");   // ?scene=名前 で描いた絵を読み込み直す(描き直しの費用を省く)
+if (qs) { sceneName = qs; $("scene").src = `/out/scenes/${qs}/scene.jpg`; $("scene").style.display = "block"; $("go").disabled = false; $("info").textContent = "描いた絵を読み込みました。"; }
+</script>
+</body>
+</html>

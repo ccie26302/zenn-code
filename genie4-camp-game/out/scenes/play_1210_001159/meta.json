@@ -1,0 +1,61 @@
+{
+ "layout": {
+  "style": "photo",
+  "time": "late afternoon",
+  "items": [
+   {
+    "id": "tent_teepee_moss",
+    "col": "left",
+    "row": "far"
+   },
+   {
+    "id": "tarp_hex_amber",
+    "col": "right",
+    "row": "middle"
+   },
+   {
+    "id": "fire_mesh_star",
+    "col": "center",
+    "row": "near"
+   },
+   {
+    "id": "chair_wood_canvas",
+    "col": "right",
+    "row": "near"
+   },
+   {
+    "id": "lantern_oil_brass",
+    "col": "left",
+    "row": "near"
+   }
+  ],
+  "name": "play_1210_001159"
+ },
+ "img_prompt": "A photorealistic eye-level photograph of a small forest campsite on flat grass in the late afternoon, seen by a person standing on a dirt footpath at the front edge of the site, looking straight ahead. Pine trees surround the site. Wide 16:9 framing, every item fully visible, no people, no text, no logos. Place exactly these items and nothing else of camping gear: A tall conical teepee tent crafted from thick moss-green breathable canvas with a cream-colored lower skirt. A single wooden center pole peaks at the top above rolled-back front flaps revealing a cozy interior stands on the left, far back near the trees. A large hexagonal flying-wing tarp made of warm amber-ochre polycotton fabric, stretched high between two tall matte-black steel poles. Its curved edges flare outward with braided hemp guy ropes stands on the right, at middle distance. A compact cube-shaped fire pit featuring laser-cut stainless steel side panels with tiny star and crescent perforations atop an X-shaped folding base. Warm firelight shines brightly through the metallic cutouts stands in the center foreground. A low-slung folding camp chair with a warm honey-stained beechwood frame and thick terracotta-red cotton canvas sling seat and backrest. Brass rivets secure the fabric to smooth wooden armrests stands in the right foreground. A classic hand-held hurricane oil lantern crafted from polished golden brass with a rounded clear glass globe and protective wire cage. A warm amber flame burns steadily inside the glass chamber stands in the left foreground. The attached reference images show what each item looks like; match their shape and color.",
+ "world_prompt": "I am standing on a dirt footpath at the front edge of my own small forest campsite in the late afternoon, looking at the site. A tall conical teepee tent crafted from thick moss-green breathable canvas with a cream-colored lower skirt. A single wooden center pole peaks at the top above rolled-back front flaps revealing a cozy interior stands on the left, far back near the trees. A large hexagonal flying-wing tarp made of warm amber-ochre polycotton fabric, stretched high between two tall matte-black steel poles. Its curved edges flare outward with braided hemp guy ropes stands on the right, at middle distance. A compact cube-shaped fire pit featuring laser-cut stainless steel side panels with tiny star and crescent perforations atop an X-shaped folding base. Warm firelight shines brightly through the metallic cutouts stands in the center foreground. A low-slung folding camp chair with a warm honey-stained beechwood frame and thick terracotta-red cotton canvas sling seat and backrest. Brass rivets secure the fabric to smooth wooden armrests stands in the right foreground. A classic hand-held hurricane oil lantern crafted from polished golden brass with a rounded clear glass globe and protective wire cage. A warm amber flame burns steadily inside the glass chamber stands in the left foreground. Pine trees surround the site. Sounds: footsteps on dry pine needles, birds, a light breeze in the pines.",
+ "model": "gemini-nano-banana-3",
+ "sec": 16.6,
+ "usage": {
+  "candidates_token_count": 1120,
+  "candidates_tokens_details": [
+   {
+    "modality": "IMAGE",
+    "token_count": 1120
+   }
+  ],
+  "prompt_token_count": 5930,
+  "prompt_tokens_details": [
+   {
+    "modality": "IMAGE",
+    "token_count": 5600
+   },
+   {
+    "modality": "TEXT",
+    "token_count": 330
+   }
+  ],
+  "thoughts_token_count": 1657,
+  "total_token_count": 8707,
+  "service_tier": "standard"
+ }
+}

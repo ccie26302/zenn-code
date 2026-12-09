@@ -1,0 +1,34 @@
+{
+ "style": "photo",
+ "time": "late afternoon",
+ "items": [
+  {
+   "id": "tent_teepee_moss",
+   "col": "left",
+   "row": "far"
+  },
+  {
+   "id": "lantern_oil_brass",
+   "col": "left",
+   "row": "near"
+  },
+  {
+   "id": "chair_alu_moon",
+   "col": "right",
+   "row": "near"
+  },
+  {
+   "id": "fire_mesh_star",
+   "col": "center",
+   "row": "near"
+  },
+  {
+   "id": "tarp_square_mint",
+   "col": "center",
+   "row": "middle"
+  }
+ ],
+ "name": "m_drone1",
+ "unlit": false,
+ "view": "drone"
+}

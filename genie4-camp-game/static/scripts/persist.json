@@ -1,0 +1,4 @@
+[{"t":1,"key":"arrow_right","action":"key_down"},{"t":2.5,"key":"arrow_right","action":"key_up"},
+ {"t":6.5,"key":"arrow_left","action":"key_down"},{"t":8,"key":"arrow_left","action":"key_up"},
+ {"t":10,"key":"arrow_right","action":"key_down"},{"t":11.5,"key":"arrow_right","action":"key_up"},
+ {"t":19.5,"key":"arrow_left","action":"key_down"},{"t":21,"key":"arrow_left","action":"key_up"}]

@@ -1,0 +1,6 @@
+.venv/
+out/rec/
+out/youtube/
+out/*/frames/
+*.key
+data/ledger.jsonl

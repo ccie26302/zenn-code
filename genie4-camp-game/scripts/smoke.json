@@ -1,0 +1,1 @@
+[{"frame":1,"send":{"event_type":"user_action","action":"key_down","input":"key_w"}},{"frame":72,"send":{"event_type":"user_action","action":"key_up","input":"key_w"}}]

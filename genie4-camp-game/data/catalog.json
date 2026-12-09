@@ -1,0 +1,145 @@
+{
+ "model": "gemini-4-hydrogen",
+ "prompt": "あなたはキャンプ好きのゲームデザイナーです。キャンプサイトを作るゲームのための、架空のキャンプギア図鑑を作ってください。\n- 種類と数: tentを3個, tarpを2個, fireを2個, chairを2個, tableを1個, lanternを2個, cookerを1個, cotを1個, hammockを1個(合計15個)\n- 実在のブランド名・製品名・ロゴは使わない。実在の製品にそっくりな説明もしない\n- 同じ種類の中では、形・色・素材・雰囲気がはっきり違うようにする(画像で見分けられること)\n- name_ja: 日本語の愛称(10字以内、遊び心あり)\n- tagline_ja: こだわりポイントを一言(30字以内)\n- visual_en: 画像生成用の英語の見た目の説明。形・色・素材・大きさ・特徴を具体的に、1〜2文。ブランドやロゴは書かない\n- size: small / medium / large(地面に置いたときの大きさ)\n",
+ "usage": {
+  "candidates_token_count": 1306,
+  "candidates_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 1306
+   }
+  ],
+  "prompt_token_count": 659,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 659
+   }
+  ],
+  "thoughts_token_count": 1526,
+  "total_token_count": 3491,
+  "service_tier": "standard"
+ },
+ "gear": [
+  {
+   "id": "tent_dome_sunburst",
+   "kind": "tent",
+   "name_ja": "サニーたまご",
+   "tagline_ja": "朝日に映える丸いフォルムで心が弾む",
+   "visual_en": "A compact two-person dome tent made of bright marigold yellow ripstop nylon with crossed silver aluminum poles. It features a rounded egg-like silhouette, a small arched front vestibule, and dark charcoal mesh windows.",
+   "size": "medium"
+  },
+  {
+   "id": "tent_teepee_moss",
+   "kind": "tent",
+   "name_ja": "森のとんがり小屋",
+   "tagline_ja": "コットンの風合いが森の景色に溶け込む",
+   "visual_en": "A tall conical teepee tent crafted from thick moss-green breathable canvas with a cream-colored lower skirt. A single wooden center pole peaks at the top above rolled-back front flaps revealing a cozy interior.",
+   "size": "large"
+  },
+  {
+   "id": "tent_tunnel_azure",
+   "kind": "tent",
+   "name_ja": "青い風トンネル",
+   "tagline_ja": "細長いシルエットで強い風も受け流す",
+   "visual_en": "A sleek, elongated tunnel-shaped tent made of deep azure blue waterproof polyester supported by three parallel arched black fiberglass hoops. It has side ventilation scoops and taut reflective guy lines staked into the ground.",
+   "size": "large"
+  },
+  {
+   "id": "tarp_hex_amber",
+   "kind": "tarp",
+   "name_ja": "琥珀のムササビ翼",
+   "tagline_ja": "大きく広げた翼が日差しを優しく遮る",
+   "visual_en": "A large hexagonal flying-wing tarp made of warm amber-ochre polycotton fabric, stretched high between two tall matte-black steel poles. Its curved edges flare outward with braided hemp guy ropes.",
+   "size": "large"
+  },
+  {
+   "id": "tarp_square_mint",
+   "kind": "tarp",
+   "name_ja": "ミントの四角い空",
+   "tagline_ja": "どんな木の間にも張れる爽やかな日よけ",
+   "visual_en": "A medium rectangular flat-cut tarp in pastel mint green lightweight nylon, pitched in a classic A-frame ridge shape with bright coral tension cords and silver carabiners.",
+   "size": "medium"
+  },
+  {
+   "id": "fire_bowl_iron",
+   "kind": "fire",
+   "name_ja": "月見の黒鉄火鉢",
+   "tagline_ja": "重厚な鉄皿の中で薪が静かに爆ぜる",
+   "visual_en": "A wide, shallow circular fire pit bowl forged from textured matte-black cast iron resting on three sturdy curved tripod legs. Inside sits a neat stack of glowing split oak logs with rising orange embers.",
+   "size": "medium"
+  },
+  {
+   "id": "fire_mesh_star",
+   "kind": "fire",
+   "name_ja": "星空の透かし焚き火",
+   "tagline_ja": "網目からこぼれる火の光が地面を照らす",
+   "visual_en": "A compact cube-shaped fire pit featuring laser-cut stainless steel side panels with tiny star and crescent perforations atop an X-shaped folding base. Warm firelight shines brightly through the metallic cutouts.",
+   "size": "small"
+  },
+  {
+   "id": "chair_wood_canvas",
+   "kind": "chair",
+   "name_ja": "木漏れ日チェア",
+   "tagline_ja": "低い目線で焚き火を眺める至福の特等席",
+   "visual_en": "A low-slung folding camp chair with a warm honey-stained beechwood frame and thick terracotta-red cotton canvas sling seat and backrest. Brass rivets secure the fabric to smooth wooden armrests.",
+   "size": "small"
+  },
+  {
+   "id": "chair_alu_moon",
+   "kind": "chair",
+   "name_ja": "ふわり三日月座",
+   "tagline_ja": "包み込まれる曲線でうたた寝が止まらない",
+   "visual_en": "A high-back moon-shaped folding lounge chair constructed from lightweight brushed titanium poles and breathable slate-gray mesh fabric. Its deep curved bowl-like seat cradles the body off the ground.",
+   "size": "small"
+  },
+  {
+   "id": "table_roll_cedar",
+   "kind": "table",
+   "name_ja": "くるくる杉テーブル",
+   "tagline_ja": "巻いて運べる天然木が食卓を温かく彩る",
+   "visual_en": "A medium low camp table featuring a slatted roll-up tabletop made of pale natural red cedar planks with visible wood grain. The cross-braced legs are crafted from matte olive-green anodized aluminum.",
+   "size": "medium"
+  },
+  {
+   "id": "lantern_oil_brass",
+   "kind": "lantern",
+   "name_ja": "黄金のともしび",
+   "tagline_ja": "揺れる炎を真鍮のフレームが守り続ける",
+   "visual_en": "A classic hand-held hurricane oil lantern crafted from polished golden brass with a rounded clear glass globe and protective wire cage. A warm amber flame burns steadily inside the glass chamber.",
+   "size": "small"
+  },
+  {
+   "id": "lantern_led_acorn",
+   "kind": "lantern",
+   "name_ja": "光るどんぐり灯",
+   "tagline_ja": "ころんと可愛い形でテント内を優しく照らす",
+   "visual_en": "A small rechargeable camp lantern shaped like a plump acorn, featuring a frosted cream polycarbonate diffuser bottom and a textured dark walnut wood-look cap with a braided leather hanging loop.",
+   "size": "small"
+  },
+  {
+   "id": "cooker_pot_copper",
+   "kind": "cooker",
+   "name_ja": "魔法の赤銅鍋",
+   "tagline_ja": "どんなスープも驚くほど美味しく煮込める",
+   "visual_en": "A sturdy outdoor Dutch oven pot made of hammered reddish copper with a fitted lid and a thick arched steel bail handle for hanging over flames. Steam gently escapes from beneath its heavy flanged lid.",
+   "size": "small"
+  },
+  {
+   "id": "cot_canvas_sand",
+   "kind": "cot",
+   "name_ja": "砂漠の昼寝ベッド",
+   "tagline_ja": "地面の凹凸を忘れる張り心地でぐっすり",
+   "visual_en": "An elevated single-person camp cot stretched tight with sand-beige heavy-duty ripstop fabric over a sturdy dark bronze aluminum cross-leg frame. A small matching fabric side pocket hangs from one edge.",
+   "size": "medium"
+  },
+  {
+   "id": "hammock_woven_rainbow",
+   "kind": "hammock",
+   "name_ja": "七色のゆりかご",
+   "tagline_ja": "柔らかな編み目が体を優しく受け止める",
+   "visual_en": "A freestanding woven cotton hammock featuring vibrant stripes of crimson, turquoise, mustard, and indigo, suspended from a sweeping curved laminated birchwood stand. Twisted fringe tassels hang gracefully along both sides.",
+   "size": "large"
+  }
+ ]
+}
