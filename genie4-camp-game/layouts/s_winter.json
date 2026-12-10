@@ -1,0 +1,33 @@
+{
+ "style": "photo",
+ "time": "snowy winter afternoon, with fresh white snow covering the ground, the tents and the pine branches, and soft snowflakes drifting down",
+ "items": [
+  {
+   "id": "tent_teepee_moss",
+   "col": "left",
+   "row": "far"
+  },
+  {
+   "id": "lantern_oil_brass",
+   "col": "left",
+   "row": "near"
+  },
+  {
+   "id": "chair_alu_moon",
+   "col": "right",
+   "row": "near"
+  },
+  {
+   "id": "fire_mesh_star",
+   "col": "center",
+   "row": "near"
+  },
+  {
+   "id": "tarp_square_mint",
+   "col": "center",
+   "row": "middle"
+  }
+ ],
+ "name": "s_winter",
+ "unlit": false
+}

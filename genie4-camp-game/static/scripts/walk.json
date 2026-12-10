@@ -1,0 +1,3 @@
+[{"t":0.5,"key":"key_w","action":"key_down"},{"t":6,"key":"key_w","action":"key_up"},
+ {"t":6.5,"key":"arrow_left","action":"key_down"},{"t":7.5,"key":"arrow_left","action":"key_up"},
+ {"t":8,"key":"arrow_right","action":"key_down"},{"t":10,"key":"arrow_right","action":"key_up"}]
